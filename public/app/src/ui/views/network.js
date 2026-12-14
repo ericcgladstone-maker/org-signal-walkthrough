@@ -361,12 +361,14 @@ function drawHover(ctx, data, settings) {
   let x = data.x + data.size + 4;
   if (x + w > W - 4) x = Math.max(4, data.x - data.size - 4 - w);
   const y = data.y - size / 2 - 5;
-  ctx.fillStyle = 'rgba(5,21,33,0.94)';
-  ctx.strokeStyle = 'rgba(255,255,255,0.26)';
+  // redesign prototype: label box drawn from the theme tokens (light ground)
+  const tk = tokens();
+  ctx.fillStyle = tk.bg;
+  ctx.strokeStyle = tk.muted;
   ctx.lineWidth = 1;
   ctx.beginPath(); ctx.rect(x, y, w, size + 10); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.arc(data.x, data.y, data.size + 2, 0, Math.PI * 2); ctx.strokeStyle = '#F6FAFD'; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = '#F6FAFD';
+  ctx.beginPath(); ctx.arc(data.x, data.y, data.size + 2, 0, Math.PI * 2); ctx.strokeStyle = tk.text; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = tk.text;
   ctx.fillText(label, x + 6, data.y + size / 3);
 }
 
@@ -429,7 +431,7 @@ function SigmaCanvas({ ref_, data, ds, coloring, sizes, selection, focusCat, rul
     // Up to a few thousand ties the lines stay in the mint family.
     const edgeMix = m > 20000 ? 0.86 : m > 3000 ? 0.78 : 0.55;
     const edgeBase = mixTo(t.edge, t.bgDeep, edgeMix);
-    const edgeHi = mixTo('#A8E4D2', t.bgDeep, 0.15);
+    const edgeHi = mixTo(t.accent, t.bgDeep, 0.15);
     const renderer = new Sigma(g, box.current, {
       // Labels are placed by drawLabels() below (halo, collision culling,
       // canvas edges); sigma draws only the hover box.
@@ -500,7 +502,7 @@ function SigmaCanvas({ ref_, data, ds, coloring, sizes, selection, focusCat, rul
         if (s.edgeSel) {
           const [a, b] = g.extremities(key);
           const da = data.nodeIds[+a], db = data.nodeIds[+b];
-          if ((da === s.edgeSel.a && db === s.edgeSel.b) || (da === s.edgeSel.b && db === s.edgeSel.a)) { res.color = '#F6FAFD'; res.size = 2.5; res.hidden = false; res.zIndex = 3; }
+          if ((da === s.edgeSel.a && db === s.edgeSel.b) || (da === s.edgeSel.b && db === s.edgeSel.a)) { res.color = t.text; res.size = 2.5; res.hidden = false; res.zIndex = 3; }
         }
         return res;
       },

@@ -1,0 +1,34 @@
+/* Graystone redesign pass (2026-12-13), the part of assets/site-pass.css in the main Org Signal app that applies
+   to this pinned copy (frozen 2026-10-06). Loaded last. Layout and type only: no rule here changes what a view
+   computes or which controls it offers.
+
+   Left out on purpose, because the walkthrough narrates and drives the older structure:
+   - the one-line view description with its round plus (the narration quotes and highlights .view__intro in full);
+   - Learn as tabs and its visually hidden part headings (scenes scroll through #learn-tasks, #learn-examples,
+     #learn-concepts and #learn-about in one page, and highlight #learn-about-h);
+   - the Data landing with collapsed rows (the opening scene highlights the open About block and zooms its
+     third paragraph). */
+
+/* masthead: the site's name style, and its accent subtitle */
+.brand__name{font-family:var(--mono);font-weight:600;font-size:1.02rem;letter-spacing:-.01em}
+.brand__desc{font-family:var(--mono);text-transform:none;letter-spacing:0;font-size:.75rem;color:var(--accent)}
+
+/* view titles at the site's weight */
+.view__title{font-weight:600;font-size:clamp(1.75rem,1.4rem + 1.2vw,2.4rem);letter-spacing:-.03em}
+
+/* primary actions read as the site's filled button */
+.btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn--primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.btn--primary[disabled],.btn--primary[aria-disabled='true']{background:none;border-color:var(--rule);color:var(--text-muted)}
+
+/* Data, nothing loaded: the ways in, four across, as white cards with the site's accent top rule under a section label */
+@media (min-width:1100px){ .dv-start{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.dv-start__card{border-top:2px solid var(--accent);background:var(--bg)}
+.dv-start__card:hover{background:var(--bg-deep)}
+#dv-ways-h{font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:var(--ls-mono);text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.9rem}
+
+/* one rule under the view head, not two (Network's "Who stands out") */
+.view__head + .standout{border-top:0;padding-top:0}
+
+/* mixing matrix: a value on a mid-scale fill sits on a white label (groups.js chip) */
+.mx__chip{display:inline-block;padding:0 .3em;border-radius:2px;background:#fff;color:var(--text);line-height:1.45}

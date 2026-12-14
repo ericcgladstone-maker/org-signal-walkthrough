@@ -12,7 +12,7 @@
 .net-banner{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;padding:.6rem 0;margin-bottom:.75rem;border-block:1px solid var(--rule);font-size:.8125rem;color:var(--text-2)}
 .net-search__list{position:absolute;top:100%;left:0;right:0;z-index:20;list-style:none;margin:0;padding:0;background:var(--bg-deep);border:1px solid var(--rule-strong)}
 .net-search__list li{padding:.45rem .6rem;cursor:pointer;font-size:.85rem;color:var(--text-2)}
-.net-search__list li.is-active{background:rgba(111,216,190,.08);color:var(--text)}
+.net-search__list li.is-active{background:rgba(var(--accent-rgb),.08);color:var(--text)}
 .net-sel__name{font-size:1.125rem;font-weight:600;letter-spacing:-.012em;color:var(--text);margin:0}
 .net-legend{padding-top:0}
 /* Many groups (highlight mode): the full list scrolls; groups past the eighth
@@ -52,7 +52,7 @@
 .people-cols{position:relative}
 .people-cols > summary{cursor:pointer;list-style:none;font-size:var(--fs-small,.875rem);font-weight:600;color:var(--accent);min-height:var(--target,1.5rem);display:inline-flex;align-items:center}
 .people-cols > summary::-webkit-details-marker{display:none}
-.people-cols__panel{position:absolute;z-index:30;top:100%;right:0;width:min(30rem,calc(100vw - 2rem));max-height:60vh;overflow:auto;background:var(--bg-deep);border:1px solid var(--rule-strong);padding:.8rem 1rem;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.people-cols__panel{position:absolute;z-index:30;top:100%;right:0;width:min(30rem,calc(100vw - 2rem));max-height:60vh;overflow:auto;background:var(--bg-deep);border:1px solid var(--rule-strong);padding:.8rem 1rem;box-shadow:0 8px 24px rgba(var(--ink-rgb),.12)}
 .people-cols__panel fieldset{border:0;padding:0;margin:0 0 .6rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:0 1rem}
 .people-cols__panel legend{padding:0;margin-bottom:.3rem}
 .stab{margin:0 0 1rem;padding:.75rem 0;border-block:1px solid var(--rule)}
@@ -61,8 +61,8 @@
 .stab__row .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
 .stab__bar{position:relative;height:14px}
 .stab__bar .axis{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--rule)}
-.stab__bar .span{position:absolute;top:calc(50% - 1px);height:2px;background:var(--cat-1,#228f61)}
-.stab__bar .dot{position:absolute;top:calc(50% - 4px);width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--cat-1,#228f61);box-shadow:0 0 0 2px var(--bg)}
+.stab__bar .span{position:absolute;top:calc(50% - 1px);height:2px;background:var(--cat-1,#4b3bb8)}
+.stab__bar .dot{position:absolute;top:calc(50% - 4px);width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--cat-1,#4b3bb8);box-shadow:0 0 0 2px var(--bg)}
 .stab__row .tnum{text-align:right;color:var(--text-2)}
 .profile-skip{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:0 0 .6rem}
 .profile-head{font-size:1.25rem;font-weight:600;letter-spacing:-.015em;margin:0}
@@ -113,7 +113,7 @@
 /* The name column stays in place while the measures scroll sideways (M15). */
 .people-table .vt__head > :first-child,.people-table .vt__row > :first-child{position:sticky;left:0;z-index:1;background:var(--bg)}
 .people-table .vt__head > :first-child{z-index:3}
-.people-table .vt__row.is-selected > :first-child{background:linear-gradient(rgba(111,216,190,.08),rgba(111,216,190,.08)),var(--bg)}
+.people-table .vt__row.is-selected > :first-child{background:linear-gradient(rgba(var(--accent-rgb),.08),rgba(var(--accent-rgb),.08)),var(--bg)}
 .people-list .field{max-width:20rem}
 .people-list__items{list-style:none;margin:.6rem 0 .4rem;padding:0;border-top:1px solid var(--rule)}
 .people-list__row{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.5rem;align-items:center;width:100%;min-height:2.75rem;padding:.35rem 0;background:none;border:0;border-bottom:1px solid var(--rule);color:var(--text);font:inherit;font-size:.875rem;text-align:left;cursor:pointer}

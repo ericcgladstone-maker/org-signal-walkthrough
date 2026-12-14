@@ -284,7 +284,7 @@ export function Canvas(props) {
       data-mode=${mode}>
     <defs>
       <pattern id="ob-draw-grid" width=${gsz} height=${gsz} patternUnits="userSpaceOnUse">
-        <path d=${`M ${gsz} 0 L 0 0 0 ${gsz}`} fill="none" stroke=${settings.grid ? 'rgba(255,255,255,.09)' : 'rgba(255,255,255,.045)'} stroke-width=${1 / k} />
+        <path d=${`M ${gsz} 0 L 0 0 0 ${gsz}`} fill="none" stroke=${settings.grid ? 'rgba(24,21,45,.09)' : 'rgba(24,21,45,.045)'} stroke-width=${1 / k} />
       </pattern>
     </defs>
     <g transform=${`translate(${view.x},${view.y}) scale(${k})`}>

@@ -207,6 +207,6 @@ function lum(c) {
 }
 export function inkOn(fill) {
   const L = lum(fill);
-  const dark = (L + 0.05) / (lum('#071A2B') + 0.05), light = (lum('#F6FAFD') + 0.05) / (L + 0.05);
-  return dark >= light ? '#071A2B' : '#F6FAFD';
+  const dark = (L + 0.05) / (lum('#18152D') + 0.05), light = (lum('#FFFFFF') + 0.05) / (L + 0.05);
+  return dark >= light ? '#18152D' : '#FFFFFF';
 }

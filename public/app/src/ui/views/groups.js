@@ -188,21 +188,29 @@ function MixTable({ rows, values, mode, caption }) {
   const all = [];
   values.forEach(r => r.forEach(v => { if (Number.isFinite(v) && v > 0) all.push(v); }));
   const hi = Math.max(1e-12, ...all);
-  const ramp = [cssVar('--seq-zero', '#0d2a35'), ...tokens().seq];
+  const ramp = [cssVar('--seq-zero', '#eeeffa'), ...tokens().seq];
   const interp = d3.piecewise(d3.interpolateLab, ramp);
   const color = (v) => interp(Math.max(0, Math.min(1, v / hi)));
   const fmt = mode === 'density' ? columnFormat(values.flat()) : (v) => fmtInt(v);
   const narrow = rows.length > 10;
   // Ink by the fill's lightness, so every printed value keeps its contrast.
-  const ink = (v) => (d3.lab(color(v)).l > 58 ? '#051521' : 'var(--text)');
+  // 2026-12-13: by measured contrast, not a lightness cutoff; mid-purple
+  // fills gave white text only 4.2:1 under the cutoff.
+  const lum = (c) => { const r = d3.rgb(c); return [r.r, r.g, r.b].map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0); };
+  const INK = lum('#18152D');
+  const dark = (v) => (lum(color(v)) + 0.05) / (INK + 0.05);
+  const ink = (v) => { const L = lum(color(v)); return (L + 0.05) / (INK + 0.05) >= 1.05 / (L + 0.05) ? '#18152D' : '#FFFFFF'; };
+  // Mid-scale fills give neither ink 4.5:1; there the value sits on a small
+  // white label, so the fill keeps encoding the value.
+  const chip = (v) => { const L = lum(color(v)); return Math.max(dark(v), 1.05 / (L + 0.05)) < 4.5; };
   return html`<div class="table-wrap mx-wrap">
     <table class=${`mx${narrow ? ' mx--narrow' : ''}`}>
       <caption class="visually-hidden">${caption}</caption>
       <thead><tr><td></td>${rows.map(c => html`<th scope="col"><span>${c}</span></th>`)}</tr></thead>
       <tbody>${rows.map((rname, i) => html`<tr><th scope="row" title=${rname}>${rname}</th>${values[i].map((v, j) => {
         const empty = !Number.isFinite(v) || v === 0;
-        return html`<td class=${`${empty ? 'mx__zero' : ''}${i === j ? ' mx__diag' : ''}`} style=${empty ? '' : `background:${color(v)};color:${ink(v)}`} title=${`${rname} to ${rows[j]}: ${Number.isFinite(v) ? fmt(v) : 'no possible ties'}`}>
-          ${empty ? html`<span class="visually-hidden">${Number.isFinite(v) ? '0' : 'none'}</span>` : narrow && i !== j ? html`<span class="visually-hidden">${fmt(v)}</span>` : fmt(v)}
+        return html`<td class=${`${empty ? 'mx__zero' : ''}${i === j ? ' mx__diag' : ''}`} style=${empty ? '' : `background:${color(v)};color:${chip(v) ? '#18152D' : ink(v)}`} title=${`${rname} to ${rows[j]}: ${Number.isFinite(v) ? fmt(v) : 'no possible ties'}`}>
+          ${empty ? html`<span class="visually-hidden">${Number.isFinite(v) ? '0' : 'none'}</span>` : narrow && i !== j ? html`<span class="visually-hidden">${fmt(v)}</span>` : chip(v) ? html`<span class="mx__chip">${fmt(v)}</span>` : fmt(v)}
         </td>`;
       })}</tr>`)}</tbody>
     </table>
